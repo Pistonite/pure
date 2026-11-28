@@ -53,7 +53,7 @@ export interface Logger {
 export const logger = (name: string, args: LoggerConstructor): Logger => {
     const { color, level } = args;
     const levelObj = LogLevel[level || "off"] || LogLevel.off;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     if ((globalThis as any).process) {
         return new BareLoggerImpl(name, levelObj);
     }
@@ -73,18 +73,21 @@ class BareLoggerImpl implements Logger {
         if (this.level !== LogLevel.debug) {
             return;
         }
+        // oxlint-disable-next-line typescript/restrict-template-expressions
         console.debug(`DEBUG [${this.name}] ${obj}`);
     }
     info(obj: unknown): void {
         if (this.level < LogLevel.info) {
             return;
         }
+        // oxlint-disable-next-line typescript/restrict-template-expressions
         console.info(`INFO [${this.name}] ${obj}`);
     }
     warn(obj: unknown): void {
         if (this.level < LogLevel.default) {
             return;
         }
+        // oxlint-disable-next-line typescript/restrict-template-expressions
         console.warn(`WARN [${this.name}] ${obj}`);
     }
     error(obj: unknown): void {
@@ -116,6 +119,7 @@ class CssLoggerImpl implements Logger {
             return;
         }
         console.debug(
+            // oxlint-disable-next-line typescript/restrict-template-expressions
             `%cDEBUG%c${this.name}%c ${obj}`,
             "background:gray;color:white;padding:0 3px",
             this.color,
@@ -127,6 +131,7 @@ class CssLoggerImpl implements Logger {
             return;
         }
         console.info(
+            // oxlint-disable-next-line typescript/restrict-template-expressions
             `%cINFO%c${this.name}%c ${obj}`,
             "background:green;color:white;padding:0 3px",
             this.color,
@@ -138,6 +143,7 @@ class CssLoggerImpl implements Logger {
             return;
         }
         console.warn(
+            // oxlint-disable-next-line typescript/restrict-template-expressions
             `%cWARN%c${this.name}%c ${obj}`,
             "background:orange;color:white;padding:0 3px",
             this.color,

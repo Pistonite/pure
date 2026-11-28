@@ -4,6 +4,7 @@ package-lock.json
 .eslintcache
 .prettierignore
 eslint.config.js
+/oxlint.config.*
 tsconfig*.json
 /mono-dev
 /dist

@@ -123,7 +123,7 @@ export class LatestImpl<TFn extends AnyFn> {
 
         this.pending = makePromise();
         let error = undefined;
-        let result;
+        let result: AwaitRet<TFn>;
         while (this.nextArgs) {
             this.currentArgs = this.nextArgs;
             this.nextArgs = undefined;
@@ -141,7 +141,9 @@ export class LatestImpl<TFn extends AnyFn> {
             pending.reject(error);
             throw error;
         } else {
+            // @ts-expect-error TS can't see that result is assigned already
             pending.resolve(result);
+            // @ts-expect-error TS can't see that result is assigned already
             return result;
         }
     }

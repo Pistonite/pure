@@ -203,38 +203,52 @@ export async function tryAsync<T, E = Error>(fn: () => Promise<T>): Promise<Resu
 }
 
 /** Try best effort converting an error to a string */
-export function errstr(e: unknown, recursing?: boolean): string {
+export const errstr = (e: unknown, recursing?: boolean): string => {
     if (typeof e === "string") {
         return e;
     }
     if (!e) {
+        // oxlint-disable-next-line typescript/restrict-template-expressions
         return `${e}`;
     }
-    if (typeof e === "object" && "message" in e) {
-        if (!recursing) {
-            return errstr(e.message, true);
+    if (typeof e === "object") {
+        if ("message" in e) {
+            if (!recursing) {
+                return errstr(e.message, true);
+            }
+            // assume string to avoid recursing too deeply
+            // oxlint-disable-next-line typescript/restrict-template-expressions
+            return `${e.message}`;
         }
-        return `${e.message}`;
-    }
-    if (typeof e === "object" && "toString" in e) {
-        const s = e.toString();
-        if (!recursing) {
-            return errstr(s, true);
+        if ("toString" in e) {
+            // we check it
+            // oxlint-disable-next-line typescript/no-base-to-string
+            const s = e.toString();
+            if (s !== "[object Object]") {
+                if (!recursing) {
+                    return errstr(s, true);
+                }
+                return `${s}`;
+            }
         }
-        return `${s}`;
-    }
-    // try less-likely fields
-    if (typeof e === "object" && "msg" in e) {
-        if (!recursing) {
-            return errstr(e.msg, true);
+        // try less-likely fields
+        if ("msg" in e) {
+            if (!recursing) {
+                return errstr(e.msg, true);
+            }
+            // assume string to avoid recursing too deeply
+            // oxlint-disable-next-line typescript/restrict-template-expressions
+            return `${e.msg}`;
         }
-        return `${e.msg}`;
-    }
-    if (typeof e === "object" && "code" in e) {
-        if (!recursing) {
-            return `error code: ${errstr(e.code, true)}`;
+        if ("code" in e) {
+            if (!recursing) {
+                return `error code: ${errstr(e.code, true)}`;
+            }
+            // assume string to avoid recursing too deeply
+            // oxlint-disable-next-line typescript/restrict-template-expressions
+            return `${e.code}`;
         }
-        return `${e.code}`;
     }
+    // oxlint-disable-next-line typescript/no-base-to-string typescript/restrict-template-expressions
     return `${e}`;
-}
+};

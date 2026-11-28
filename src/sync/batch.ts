@@ -193,7 +193,7 @@ class BatchImpl<TFn extends AnyFn> {
             }
         }, this.interval);
         try {
-            return await fn(...args);
+            return (await fn(...args)) as AwaitRet<TFn>;
         } finally {
             if (!this.disregardExecutionTime) {
                 if (done) {

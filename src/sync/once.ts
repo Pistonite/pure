@@ -81,9 +81,7 @@ export interface OnceConstructor<TFn> {
 export class OnceImpl<TFn extends AnyFn> {
     private promise: Promise<AwaitRet<TFn>> | undefined;
 
-    constructor(private fn: TFn) {
-        this.fn = fn;
-    }
+    constructor(private fn: TFn) {}
 
     public async invoke(...args: Parameters<TFn>): Promise<AwaitRet<TFn>> {
         if (this.promise) {
@@ -93,7 +91,9 @@ export class OnceImpl<TFn extends AnyFn> {
         this.promise = promise;
         try {
             const result = await this.fn(...args);
+            // oxlint-disable-next-line typescript/no-unsafe-argument
             resolve(result);
+            // oxlint-disable-next-line typescript/no-unsafe-return
             return result;
         } catch (e) {
             reject(e);

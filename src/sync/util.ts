@@ -3,9 +3,9 @@
  * its resolve and reject methods
  */
 export const makePromise = <T>(): PromiseHandle<T> => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     let resolve: any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     let reject: any;
     const promise = new Promise<T>((res, rej) => {
         resolve = res;
@@ -25,9 +25,9 @@ export interface PromiseHandle<T> {
 }
 
 /** Shorthand for `Awaited<ReturnType<T>>` */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 export type AwaitRet<T> = T extends (...args: any[]) => infer R ? Awaited<R> : never;
 
 /** Type for any function */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line typescript/no-explicit-any
 export type AnyFn = (...args: any[]) => any;

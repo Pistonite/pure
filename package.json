@@ -1,6 +1,6 @@
 {
     "name": "@pistonite/pure",
-    "version": "0.29.9",
+    "version": "0.29.10",
     "type": "module",
     "private": true,
     "description": "Pure TypeScript libraries for my projects",
@@ -36,7 +36,6 @@
         "url": "git+https://github.com/Pistonite/pure.git"
     },
     "devDependencies": {
-        "eslint": "^10",
         "mono-dev": "github:pistonight/mono-dev#dist"
     },
     "dependencies": {
@@ -50,6 +49,7 @@
     },
     "pistonight/mono-dev": {
         "lib": true,
-        "publish": true
+        "publish": true,
+        "oxlint": true
     }
 }
