@@ -53,7 +53,7 @@ export interface Logger {
 export const logger = (name: string, args: LoggerConstructor): Logger => {
     const { color, level } = args;
     const levelObj = LogLevel[level || "off"] || LogLevel.off;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // oxlint-disable-next-line typescript/no-explicit-any
     if ((globalThis as any).process) {
         return new BareLoggerImpl(name, levelObj);
     }
