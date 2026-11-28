@@ -4,17 +4,25 @@ import { cell, type Cell, type CellConstructor } from "./cell.ts";
  * Create a cell that persists its value to a web storage
  */
 export function persist<T>(args: PersistConstructor<T>): Persist<T> {
-    const { storage, key, serialize = JSON.stringify, deserialize, initial } = args;
-    const deser =
-        deserialize ??
-        ((value: string) => {
-            try {
-                return JSON.parse(value);
-            } catch {
-                return null;
-            }
-        });
-    return new PersistImpl(storage, key, serialize, deser, initial);
+    const { storage, key, initial } = args;
+    const ser = (value: T): string => {
+        if (args.serialize) {
+            return args.serialize(value);
+        }
+        return JSON.stringify(value);
+    };
+    const deser = (value: string) => {
+        if (args.deserialize) {
+            return args.deserialize(value);
+        }
+        try {
+            // oxlint-disable-next-line typescript/no-unsafe-return
+            return JSON.parse(value);
+        } catch {
+            return null;
+        }
+    };
+    return new PersistImpl(storage, key, ser, deser, initial);
 }
 
 /**
