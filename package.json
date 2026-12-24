@@ -18,7 +18,7 @@
         },
         "runtime": {
             "name": "node",
-            "version": "^26.14.0",
+            "version": "^26.15.1",
             "onFail": "error"
         }
     },
@@ -49,7 +49,6 @@
     },
     "pistonight/mono-dev": {
         "lib": true,
-        "publish": true,
-        "oxlint": true
+        "publish": true
     }
 }
